@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Medical Academy - Expert Medical Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #2c5aa0, #e74c3c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(45deg, #2c5aa0, #667eea);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 90, 160, 0.9), rgba(102, 126, 234, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect fill="%23f8f9fa" width="1000" height="600"/><g fill="%232c5aa0" opacity="0.1"><circle cx="200" cy="150" r="80"/><circle cx="800" cy="100" r="60"/><circle cx="150" cy="400" r="90"/><circle cx="850" cy="450" r="70"/></g></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(44, 90, 160, 0.8), rgba(102, 126, 234, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #e74c3c, #ff6b6b);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .doctor-image {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #2c5aa0, #667eea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            box-shadow: 0 15px 35px rgba(44, 90, 160, 0.3);
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .credential-badge {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.05), rgba(102, 126, 234, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(44, 90, 160, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(44, 90, 160, 0.15);
+            border-color: #2c5aa0;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #2c5aa0, #667eea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .course-header {
+            background: linear-gradient(45deg, #2c5aa0, #667eea);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-level {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .course-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .course-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.05), rgba(255, 107, 107, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #e74c3c;
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.05), rgba(102, 126, 234, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #2c5aa0, #667eea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ecf0f1;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #3498db;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">🏥</div>
+                Dr. Medical Academy
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Expert Medical Education</h1>
+                    <p class="hero-subtitle">For MBBS Students & Medical Professionals</p>
+                    <p class="hero-description">
+                        Advance your medical knowledge with comprehensive courses designed by experienced medical professionals. 
+                        Specializing in clinical training, exam preparation, and professional development.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#courses" class="btn btn-primary">View Courses</a>
+                        <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section-title">About Dr. Medical Academy</h2>
+                <p class="section-subtitle">Leading medical education with years of clinical experience and academic excellence</p>
+                
+                <div class="about-grid">
+                    <div>
+                        <div class="doctor-image">👨‍⚕️</div>
+                        <div class="credentials">
+                            <span class="credential-badge">MBBS, MD</span>
+                            <span class="credential-badge">15+ Years Experience</span>
+                            <span class="credential-badge">Clinical Specialist</span>
+                            <span class="credential-badge">Medical Educator</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: #2c5aa0; font-size: 1.8rem; margin-bottom: 1rem;">Dr. Sarah Johnson, MD</h3>
+                        <p style="margin-bottom: 1rem; color: #555; line-height: 1.7;">
+                            With over 15 years of clinical experience and a passion for medical education, Dr. Johnson has dedicated her career to training the next generation of medical professionals. She specializes in internal medicine, diagnostic procedures, and clinical research.
+                        </p>
+                        <p style="margin-bottom: 1rem; color: #555; line-height: 1.7;">
+                            Having taught at prestigious medical institutions and mentored hundreds of MBBS students and junior doctors, she brings real-world clinical expertise to every lesson.
+                        </p>
+                        <ul style="color: #555; padding-left: 1.5rem;">
+                            <li>Former Professor at Medical University</li>
+                            <li>Published researcher with 25+ medical papers</li>
+                            <li>Board-certified in Internal Medicine</li>
+                            <li>Specialist in Medical Education & Training</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">Comprehensive medical education tailored for different levels of medical professionals</p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🎓</div>
+                        <h3 class="service-title">MBBS Student Training</h3>
+                        <p>Comprehensive courses covering all major medical subjects with practical case studies and exam preparation.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">👩‍⚕️</div>
+                        <h3 class="service-title">Doctor Professional Development</h3>
+                        <p>Advanced training for practicing doctors including latest medical techniques and research updates.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3 class="service-title">Clinical Skills Training</h3>
+                        <p>Hands-on training for clinical procedures, patient interaction, and diagnostic techniques.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🏆</div>
+                        <h3 class="service-title">Exam Preparation</h3>
+                        <p>Specialized coaching for medical entrance exams, board certifications, and competitive examinations.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🔬</div>
+                        <h3 class="service-title">Research Guidance</h3>
+                        <p>Mentorship for medical research projects, thesis guidance, and publication assistance.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">💻</div>
+                        <h3 class="service-title">Online Learning</h3>
+                        <p>Interactive online courses with virtual labs, webinars, and personalized learning paths.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="section" id="courses">
+            <div class="container">
+                <h2 class="section-title">Featured Courses</h2>
+                <p class="section-subtitle">Expertly designed courses for medical students and professionals</p>
+                
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3 class="course-title">Internal Medicine Masterclass</h3>
+                            <p class="course-level">For MBBS Students & Junior Doctors</p>
+                        </div>
+                        <div class="course-content">
+                            <ul class="course-features">
+                                <li>Comprehensive internal medicine coverage</li>
+                                <li>Case-based learning approach</li>
+                                <li>Clinical examination techniques</li>
+                                <li>Diagnostic decision making</li>
+                                <li>Treatment protocols</li>
+                                <li>Live Q&A sessions</li>
+                            </ul>
+                            <div class="course-price">$299/month</div>
+                            <button class="btn btn-primary" style="width: 100%;">Enroll Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3 class="course-title">Clinical Skills Workshop</h3>
+                            <p class="course-level">Hands-on Training Program</p>
+                        </div>
+                        <div class="course-content">
+                            <ul class="course-features">
+                                <li>Physical examination skills</li>
+                                <li>Medical procedures training</li>
+                                <li>Patient communication</li>
+                                <li>Emergency medicine basics</li>
+                                <li>Practical assessments</li>
+                                <li>Certification provided</li>
+                            </ul>
+                            <div class="course-price">$199/month</div>
+                            <button class="btn btn-primary" style="width: 100%;">Enroll Now</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3 class="course-title">NEET PG Preparation</h3>
+                            <p class="course-level">Competitive Exam Coaching</p>
+                        </div>
+                        <div class="course-content">
+                            <ul class="course-features">
+                                <li>Complete syllabus coverage</li>
+                                <li>Mock tests & assessments</li>
+                                <li>Previous year analysis</li>
+                                <li>Subject-wise modules</li>
+                                <li>Performance tracking</li>
+                                <li>Doubt resolution sessions</li>
+                            </ul>
+                            <div class="course-price">$399/month</div>
+                            <button class="btn btn-primary" style="width: 100%;">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Student Reviews</h2>
+                <p class="section-subtitle">What our students and medical professionals say about our courses</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "Dr. Johnson's internal medicine course completely transformed my understanding of clinical practice. 
+                            The case-based approach made complex concepts incredibly clear."
+                        </p>
+                        <div class="testimonial-author">Dr. Rahul Sharma</div>
+                        <div class="testimonial-role">Resident Doctor, AIIMS Delhi</div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "The clinical skills workshop was exactly what I needed. The hands-on training and practical 
+                            assessments gave me confidence in real patient interactions."
+                        </p>
+                        <div class="testimonial-author">Priya Patel</div>
+                        <div class="testimonial-role">Final Year MBBS Student</div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "Thanks to the NEET PG preparation course, I cleared the exam with an excellent rank. 
+                            The structured approach and regular assessments were key to my success."
+                        </p>
+                        <div class="testimonial-author">Dr. Amit Kumar</div>
+                        <div class="testimonial-role">PG Student, Cardiology</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in touch to start your medical education journey</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3 style="color: #2c5aa0; margin-bottom: 1.5rem;">Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <strong>Email</strong><br>
+                                info@drmedicalacademy.com
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Phone</strong><br>
+                                +91 98765 43210
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Address</strong><br>
+                                Medical Education Center<br>
+                                New Delhi, India
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div>
+                                <strong>Office Hours</strong
